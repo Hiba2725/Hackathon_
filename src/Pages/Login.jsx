@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "react"; 
 import { useNavigate } from "react-router-dom";
 import UserLoginForm from "../Components/UserLoginForm";
 import AdminLoginForm from "../Components/AdminLoginForm";
@@ -8,15 +8,13 @@ function Login() {
   const navigate = useNavigate();
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#c9e7e2] via-[#ffd1d1] to-[#a8d6cf] animate-gradient" />
+    <div className="relative min-h-screen flex items-center justify-center font-[Poppins] overflow-hidden bg-gradient-to-br from-green-50 via-white to-blue-50 dark:from-[#0f2027] dark:via-[#203a43] dark:to-[#2c5364] transition-all duration-500">
 
-      {/* Floating Blobs */}
-      <div className="absolute top-32 left-24 w-72 h-72 bg-[#a8d6cf] rounded-full blur-3xl opacity-60 animate-float" />
-      <div className="absolute bottom-32 right-24 w-80 h-80 bg-[#ffbdbd] rounded-full blur-3xl opacity-60 animate-float delay-2000" />
+      {/* Glow Background */}
+      <div className="absolute top-30 left-10 w-96 h-96 bg-[#66b032]/30 rounded-full blur-3xl opacity-50"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#0057a8]/30 rounded-full blur-3xl opacity-50"></div>
 
-      {/* Header */}
+      {/* Back Button */}
       <div className="absolute top-6 left-6 z-10">
         <button
           onClick={() => navigate(-1)}
@@ -32,9 +30,7 @@ function Login() {
           <button
             onClick={() => setRole("user")}
             className={`px-5 py-2 rounded-full font-semibold transition ${
-              role === "user"
-                ? "bg-black text-white"
-                : "bg-white/80 backdrop-blur"
+              role === "user" ? "bg-black text-white" : "bg-white/80 backdrop-blur"
             }`}
           >
             User Login
@@ -43,15 +39,14 @@ function Login() {
           <button
             onClick={() => setRole("admin")}
             className={`px-5 py-2 rounded-full font-semibold transition ${
-              role === "admin"
-                ? "bg-black text-white"
-                : "bg-white/80 backdrop-blur"
+              role === "admin" ? "bg-black text-white" : "bg-white/80 backdrop-blur"
             }`}
           >
             Admin Login
           </button>
         </div>
 
+        {/* Show User or Admin Form */}
         {role === "user" ? <UserLoginForm /> : <AdminLoginForm />}
       </div>
 

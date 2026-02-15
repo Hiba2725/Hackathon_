@@ -1,7 +1,4 @@
 import { Routes, Route } from "react-router-dom";
-import { useState } from "react";
-
-import Mode from "../src/Components/mode.jsx";
 
 import WelcomePage from "./Pages/WelcomePage.jsx";
 import SignUpForm from "./Pages/SignUpForm.jsx";
@@ -16,13 +13,8 @@ import ResumePreview from "./Pages/ResumePreview.jsx";
 import AIImproveResume from "./Pages/AIImproveResume.jsx";
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
-
   return (
-    <div className={darkMode ? "dark" : ""}>
-      {/* MODE – ONE TIME */}
-      <Mode darkMode={darkMode} setDarkMode={setDarkMode} />
-
+    <div>
       <Routes>
         <Route path="/" element={<WelcomePage />} />
         <Route path="/signup" element={<SignUpForm />} />

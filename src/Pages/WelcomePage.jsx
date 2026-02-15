@@ -4,70 +4,78 @@ function WelcomePage() {
   const navigate = useNavigate();
 
   return (
-    <div
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 overflow-hidden font-[Poppins]"
-    >
-      {/* Gradient Background */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#c9e7e2] via-[#ffd1d1] to-[#a8d6cf] animate-gradient" />
+    <div className="relative min-h-screen font-[Poppins] overflow-hidden bg-gradient-to-br from-green-50 via-white to-blue-50 dark:from-[#0f2027] dark:via-[#203a43] dark:to-[#2c5364] transition-all duration-500">
 
-      {/* Floating Blobs */}
-      <div className="absolute top-24 left-20 w-72 h-72 bg-[#a8d6cf] rounded-full blur-3xl opacity-60 animate-float" />
-      <div className="absolute bottom-24 right-20 w-80 h-80 bg-[#ffbdbd] rounded-full blur-3xl opacity-60 animate-float delay-2000" />
+      {/* Glow Background */}
+      <div className="absolute top-30 left-10 w-96 h-96 bg-[#66b032]/30 rounded-full blur-3xl opacity-50"></div>
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#0057a8]/30 rounded-full blur-3xl opacity-50"></div>
 
-      {/* Glass Card */}
-      <div className="z-10 backdrop-blur-xl rounded-3xl px-14 py-14 text-center shadow-2xl border bg-white/80 animate-fadeIn max-w-xl">
-        <h1 className="text-5xl font-extrabold mb-6 tracking-tight">
-          Resume Builder
+      {/* Main Content */}
+      <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 min-h-screen">
+
+        {/* Title */}
+        <h1 className="text-5xl md:text-6xl font-extrabold text-[#0057a8] dark:text-green-400 mb-6">
+          Saylani Mass IT Hub
         </h1>
 
-        <p className="mb-10 text-lg leading-relaxed text-gray-600">
-          Build your professional resume easily. Create, edit and download
-          resumes in seconds with a clean, modern and elegant experience.
+        {/* Subtitle */}
+        <p className="max-w-2xl text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-10">
+          A campus portal where students can report lost items, submit complaints,
+          register as volunteers and receive real-time updates instantly.
         </p>
 
-        <div className="flex gap-6 justify-center">
+        {/* Buttons */}
+        <div className="flex flex-col sm:flex-row gap-6 mb-16">
           <button
             onClick={() => navigate("/login")}
-            className="font-semibold px-10 py-3 rounded-full shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 bg-[#a8d6cf]"
+            className="px-12 py-4 rounded-xl font-semibold bg-[#0057a8] hover:bg-blue-800 text-white shadow-lg hover:scale-105 transition"
           >
             Login
           </button>
 
           <button
             onClick={() => navigate("/signup")}
-            className="font-semibold px-10 py-3 rounded-full border shadow-md hover:shadow-xl hover:scale-105 transition-all duration-300 bg-white"
+            className="px-12 py-4 rounded-xl font-semibold bg-[#66b032] hover:bg-green-700 text-white shadow-lg hover:scale-105 transition"
           >
             Sign Up
           </button>
         </div>
-      </div>
 
-      {/* Animations */}
-      <style>{`
-        .animate-gradient {
-          background-size: 300% 300%;
-          animation: gradientMove 16s ease infinite;
-        }
-        @keyframes gradientMove {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        @keyframes float {
-          0%,100% { transform: translateY(0); }
-          50% { transform: translateY(-40px); }
-        }
-        .animate-float {
-          animation: float 12s ease-in-out infinite;
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 1s ease-out forwards;
-        }
-      `}</style>
+        {/* Features Section */}
+        <div className="grid md:grid-cols-3 gap-10 max-w-5xl w-full">
+
+          <div className="p-8 rounded-2xl bg-white/70 dark:bg-white/10 backdrop-blur-md shadow-md hover:shadow-xl transition">
+            <div className="text-4xl mb-3">🔍</div>
+            <h3 className="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">
+              Lost & Found
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">
+              Report missing items and help others recover their belongings.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-2xl bg-white/70 dark:bg-white/10 backdrop-blur-md shadow-md hover:shadow-xl transition">
+            <div className="text-4xl mb-3">🛠</div>
+            <h3 className="text-xl font-semibold text-blue-700 dark:text-blue-400 mb-2">
+              Complaints
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">
+              Submit campus issues directly to management and track status.
+            </p>
+          </div>
+
+          <div className="p-8 rounded-2xl bg-white/70 dark:bg-white/10 backdrop-blur-md shadow-md hover:shadow-xl transition">
+            <div className="text-4xl mb-3">🤝</div>
+            <h3 className="text-xl font-semibold text-green-700 dark:text-green-400 mb-2">
+              Volunteer
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300 text-sm">
+              Participate in campus events and gain experience & certificates.
+            </p>
+          </div>
+
+        </div>
+      </div>
     </div>
   );
 }
